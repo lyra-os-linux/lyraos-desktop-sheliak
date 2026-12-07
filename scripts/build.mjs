@@ -2,6 +2,7 @@ import {build} from 'esbuild';
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {execFile, execFileSync} from 'node:child_process';
 import {promisify} from 'node:util';
+import {fileURLToPath} from 'node:url';
 
 const execFileAsync = promisify(execFile);
 
@@ -12,8 +13,8 @@ await rm(rootdir, {recursive: true, force: true});
 await mkdir(outdir, {recursive: true});
 
 await build({
-    entryPoints: [new URL('../src/prefs.ts', import.meta.url).pathname],
-    outfile: new URL('prefs.js', outdir).pathname,
+    entryPoints: [fileURLToPath(new URL('../src/prefs.ts', import.meta.url))],
+    outfile: fileURLToPath(new URL('prefs.js', outdir)),
     bundle: true,
     format: 'esm',
     platform: 'neutral',
@@ -54,20 +55,20 @@ for (const catalogFile of await readdir(new URL('../po/', import.meta.url))) {
     await mkdir(localeDir, {recursive: true});
     await execFileAsync('msgfmt', [
         '--check',
-        '--output-file', new URL('sheliak.mo', localeDir).pathname,
-        poPath.pathname,
+        '--output-file', fileURLToPath(new URL('sheliak.mo', localeDir)),
+        fileURLToPath(poPath),
     ]);
 }
 
-await execFileAsync('glib-compile-schemas', [new URL('schemas/', outdir).pathname]);
+await execFileAsync('glib-compile-schemas', [fileURLToPath(new URL('schemas/', outdir))]);
 
 for (const role of ['dock', 'panel', 'menus', 'search', 'animations', 'desktop-icons', 'clipboard', 'shortcuts', 'snap']) {
     const source = new URL(`../extensions/${role}/`, import.meta.url);
     const metadata = JSON.parse(await readFile(new URL('metadata.json', source), 'utf8'));
     const target = new URL(`../dist/extensions/${metadata.uuid}/`, import.meta.url);
     await mkdir(target, {recursive: true});
-    await build({entryPoints: [new URL(`../src/extensions/${role}.ts`, import.meta.url).pathname],
-        outfile: new URL('extension.js', target).pathname, bundle: true, format: 'esm',
+    await build({entryPoints: [fileURLToPath(new URL(`../src/extensions/${role}.ts`, import.meta.url))],
+        outfile: fileURLToPath(new URL('extension.js', target)), bundle: true, format: 'esm',
         platform: 'neutral', target: 'es2022', external: ['gi://*', 'resource://*'],
         sourcemap: false, legalComments: 'none'});
     for (const file of role === 'desktop-icons' ? ['metadata.json'] : ['metadata.json', 'stylesheet.css'])
@@ -76,18 +77,18 @@ for (const role of ['dock', 'panel', 'menus', 'search', 'animations', 'desktop-i
         await cp(new URL(file, outdir), new URL(file, target), {recursive: true});
     if (role === 'desktop-icons') {
         await cp(new URL('../packaging/legacy-schemas', import.meta.url), new URL('legacy-schemas', target), {recursive: true});
-        execFileSync('glib-compile-schemas', ['--strict', new URL('legacy-schemas', target).pathname]);
+        execFileSync('glib-compile-schemas', ['--strict', fileURLToPath(new URL('legacy-schemas', target))]);
         for (const file of ['app', 'prefs.js', 'COPYING', 'UPSTREAM.md'])
             await cp(new URL(file, source), new URL(file, target), {recursive: true});
         await cp(new URL('schemas/org.gnome.shell.extensions.lyra-desktop-icons.gschema.xml', source),
             new URL('schemas/org.gnome.shell.extensions.lyra-desktop-icons.gschema.xml', target));
-        execFileSync('glib-compile-schemas', ['--strict', new URL('schemas', target).pathname]);
+        execFileSync('glib-compile-schemas', ['--strict', fileURLToPath(new URL('schemas', target))]);
         for (const file of await readdir(new URL('po', source))) {
             if (!file.endsWith('.po')) continue;
             const locale = new URL(`locale/${file.slice(0, -3)}/LC_MESSAGES/`, target);
             await mkdir(locale, {recursive: true});
-            execFileSync('msgfmt', ['--check', '-o', new URL('lyra-desktop-icons.mo', locale).pathname,
-                new URL(`po/${file}`, source).pathname]);
+            execFileSync('msgfmt', ['--check', '-o', fileURLToPath(new URL('lyra-desktop-icons.mo', locale)),
+                fileURLToPath(new URL(`po/${file}`, source))]);
         }
     }
 }
