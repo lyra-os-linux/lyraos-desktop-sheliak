@@ -48,5 +48,6 @@
     <key name="clipboard-history-shortcut" type="as"><default>['&lt;Super&gt;v']</default><summary>Shortcut that opens the Lyra clipboard history</summary></key>
     <key name="shortcuts-overlay-shortcut" type="as"><default>['&lt;Super&gt;F1']</default><summary>Shortcut that shows the active keyboard shortcuts</summary></key>
     <key name="minimize-other-windows-shortcut" type="as"><default>['&lt;Super&gt;Home']</default><summary>Shortcut that minimizes the other windows of the workspace and restores them</summary></key>
+    <key name="text-extractor-shortcut" type="as"><default>['&lt;Shift&gt;&lt;Super&gt;t']</default><summary>Shortcut that copies the text of a screen area to the clipboard</summary></key>
   </schema>
 </schemalist>

@@ -208,5 +208,19 @@
   "Zoom in": "Aumentar o zoom",
   "Zoom out": "Diminuir o zoom",
   "Go to the first workspace": "Ir para a primeira área de trabalho",
-  "Go to the last workspace": "Ir para a última área de trabalho"
+  "Go to the last workspace": "Ir para a última área de trabalho",
+  "Open the pinned app by its position": "Abrir o app fixado pela posição",
+  "Switch the display mode": "Alternar o modo de exibição",
+  "Copy text from the screen": "Copiar texto da tela",
+  "Open the task manager": "Abrir o gerenciador de tarefas",
+  "Open the terminal": "Abrir o terminal",
+  "Pick an emoji": "Escolher um emoji",
+  "About this computer": "Sobre este computador",
+  "Open the accessibility settings": "Abrir as configurações de acessibilidade",
+  "Could not copy text from the screen": "Não foi possível copiar o texto da tela",
+  "Text recognition is not installed (tesseract-ocr).": "O reconhecimento de texto não está instalado (tesseract-ocr).",
+  "No text recognition language is installed.": "Nenhum idioma de reconhecimento de texto está instalado.",
+  "No text found": "Nenhum texto encontrado",
+  "Select an area with text and try again.": "Selecione uma área com texto e tente de novo.",
+  "Text copied": "Texto copiado"
 }

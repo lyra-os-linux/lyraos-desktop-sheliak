@@ -1,6 +1,17 @@
 -------------------------------------------------------------------
 Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
 
+- Update to 2.0.9: Super+Shift+T (text-extractor-shortcut,
+  ['<Shift><Super>t']) copies the text of a screen area to the clipboard,
+  like the PowerToys Text Extractor. The area is read with tesseract in the
+  system language and English; the capture is deleted right after. Without
+  tesseract-ocr it only shows a notification.
+- Super+F1 now lists the pinned apps (Super+1…9) and the display mode
+  (Super+P), and shows the Lyra image custom shortcuts (task manager,
+  terminal, emoji, about, accessibility) as translated system actions.
+-------------------------------------------------------------------
+Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
+
 - Update to 2.0.8: new component Lyra Atalhos (shortcuts@lyraos.com.br).
   Super+F1 (shortcuts-overlay-shortcut, ['<Super>F1']) shows the keyboard
   shortcuts in effect, grouped by category, with search. Values are read

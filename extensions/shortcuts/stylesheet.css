@@ -11,3 +11,5 @@
 .lyra-shortcuts-key { padding: 2px 8px; border-radius: 6px; font-feature-settings: "tnum";
     background-color: rgba(255, 255, 255, 0.1); }
 .lyra-shortcuts-empty { padding: 32px 0; color: rgba(255, 255, 255, 0.6); }
+.lyra-text-overlay { background-color: rgba(0, 0, 0, 0.3); }
+.lyra-text-selection { border: 2px solid -st-accent-color; background-color: rgba(255, 255, 255, 0.12); }
