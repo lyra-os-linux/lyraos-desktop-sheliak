@@ -367,6 +367,14 @@
       "owner": "layouts",
       "additional_consumers": [],
       "migration": "new_key_preserve_legacy_snapshots"
+    },
+    {
+      "key": "clipboard-history-shortcut",
+      "type": "as",
+      "default": "['<Super>v']",
+      "owner": "clipboard",
+      "additional_consumers": [],
+      "migration": "new_key"
     }
   ],
   "external_settings": [

@@ -1,5 +1,5 @@
 Name:           sheliak
-Version:        2.0.6
+Version:        2.0.7
 Release:        0
 Summary:        Lyra GNOME desktop extension suite
 License:        GPL-3.0-only AND GPL-3.0-or-later
@@ -63,6 +63,7 @@ done
 %{_datadir}/gnome-shell/extensions/search@lyraos.com.br
 %{_datadir}/gnome-shell/extensions/animations@lyraos.com.br
 %{_datadir}/gnome-shell/extensions/desktop-icons@lyraos.com.br
+%{_datadir}/gnome-shell/extensions/clipboard@lyraos.com.br
 %dir %{_libexecdir}/lyra
 %{_libexecdir}/lyra/shell-suite
 %config(noreplace) %{_sysconfdir}/xdg/autostart/lyra-shell-suite.desktop

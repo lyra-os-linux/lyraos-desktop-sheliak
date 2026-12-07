@@ -45,5 +45,6 @@
     <key name="open-application-submenus-sideways" type="b"><default>false</default><summary>Open application category submenus sideways</summary></key>
     <key name="show-place-bookmarks" type="b"><default>true</default><summary>Show file manager bookmarks in the places menu</summary></key>
     <key name="show-place-volumes" type="b"><default>true</default><summary>Show mounted volumes in the places menu</summary></key>
+    <key name="clipboard-history-shortcut" type="as"><default>['&lt;Super&gt;v']</default><summary>Shortcut that opens the Lyra clipboard history</summary></key>
   </schema>
 </schemalist>

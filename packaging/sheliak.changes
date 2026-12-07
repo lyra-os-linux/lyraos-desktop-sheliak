@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
+
+- Update to 2.0.7: new component Lyra Área de Transferência
+  (clipboard@lyraos.com.br), the Windows Win+V clipboard history. It keeps
+  the last 25 text copies (pinned entries don't count) in gnome-shell memory
+  only, never on disk. It ignores the PRIMARY selection and copies that
+  password managers mark with x-kde-passwordManagerHint. The history survives
+  the screen lock and is cleared when the extension is turned off.
+- Win+V (clipboard-history-shortcut, ['<Super>v']) opens the list. Choosing an
+  entry copies it and pastes it into the focused window with Ctrl+V. Entries
+  can be pinned and deleted, and "Clear all" keeps the pinned ones.
+- The component is independent of the desktop profiles, like Desktop Icons.
+
+-------------------------------------------------------------------
 Mon Oct 26 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
 
 - Update to 2.0.6: respect parental controls. The Applications menu, the
