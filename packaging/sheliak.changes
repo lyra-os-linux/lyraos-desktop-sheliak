@@ -1,6 +1,11 @@
 -------------------------------------------------------------------
 Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
 
+- Update to 2.1.1: scripts/build.mjs works in a path with spaces
+  (fileURLToPath instead of URL.pathname). No functional change.
+-------------------------------------------------------------------
+Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
+
 - Update to 2.1.0: new component Lyra Encaixe (snap@lyraos.com.br),
   window snapping as in Windows 11, without automatic tiling.
   * Super+arrows (snap-left/right/up/down-shortcut) snap the focused
