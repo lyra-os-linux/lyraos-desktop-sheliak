@@ -149,5 +149,12 @@
   "Small": "Pequeño",
   "Medium": "Mediano",
   "Wide": "Ancho",
-  "Large": "Grande"
+  "Large": "Grande",
+  "Clipboard": "Portapapeles",
+  "Clear all": "Borrar todo",
+  "Close": "Cerrar",
+  "Pin": "Anclar",
+  "Unpin": "Desanclar",
+  "Delete": "Eliminar",
+  "Nothing copied yet": "Aún no se ha copiado nada"
 }

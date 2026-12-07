@@ -1,6 +1,6 @@
 # Sheliak — extensões Lyra para GNOME
 
-Sheliak 2.0 entrega seis extensões no mesmo RPM:
+Sheliak 2.0 entrega sete extensões no mesmo RPM:
 
 | Extensão | UUID |
 | --- | --- |
@@ -10,6 +10,7 @@ Sheliak 2.0 entrega seis extensões no mesmo RPM:
 | Lyra Busca | `search@lyraos.com.br` |
 | Lyra Animações | `animations@lyraos.com.br` |
 | Lyra Desktop Icons | `desktop-icons@lyraos.com.br` |
+| Lyra Área de Transferência | `clipboard@lyraos.com.br` |
 
 O Vega GTK 5.1.35 configura os componentes e os perfis Lyra, GNOME Vanilla,
 Ubuntu, Lyra Clássico, Lyra Central e Lyra Flutuante. O Welcome 0.4.1 usa o
@@ -20,6 +21,23 @@ A extensão monolítica anterior não é instalada por este pacote. Cada extens�
 possui enable/disable próprio; Dock/Painel/Menus negociam os elementos que
 compartilham e restauram os recursos nativos quando são desligados. O desktop
 continua independente dos layouts, inclusive no GNOME Vanilla.
+
+## Lyra Área de Transferência
+
+Win+V abre o histórico da área de transferência, como no Windows. Ele guarda
+as últimas 25 cópias de texto; os itens fixados não contam no limite. Quando
+o usuário escolhe um item, a extensão o copia e cola na janela em foco com
+Ctrl+V. Também é possível fixar e excluir itens, e "Limpar tudo" mantém os
+fixados.
+
+O histórico fica só na memória do gnome-shell e nunca vai para o disco.
+Ele sobrevive ao bloqueio de tela e é apagado quando a extensão é desligada
+ou a sessão termina. A extensão não grava a seleção PRIMARY nem as cópias
+que os gerenciadores de senha marcam com `x-kde-passwordManagerHint`.
+
+Precisa ser uma extensão porque, no Wayland, só o Shell consegue observar a
+área de transferência. Ela não faz parte dos perfis de layout. O atalho fica
+na chave `clipboard-history-shortcut`.
 
 ## Compatibilidade e distribuição
 

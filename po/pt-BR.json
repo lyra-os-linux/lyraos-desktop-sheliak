@@ -149,5 +149,12 @@
   "Small": "Pequeno",
   "Medium": "Médio",
   "Wide": "Largo",
-  "Large": "Grande"
+  "Large": "Grande",
+  "Clipboard": "Área de transferência",
+  "Clear all": "Limpar tudo",
+  "Close": "Fechar",
+  "Pin": "Fixar",
+  "Unpin": "Desafixar",
+  "Delete": "Excluir",
+  "Nothing copied yet": "Nada copiado ainda"
 }

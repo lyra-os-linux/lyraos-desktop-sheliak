@@ -1,0 +1,13 @@
+{
+  "uuid": "clipboard@lyraos.com.br",
+  "name": "Lyra Área de Transferência",
+  "description": "Lyra Área de Transferência — Lyra OS GNOME desktop component",
+  "shell-version": [
+    "48"
+  ],
+  "gettext-domain": "sheliak",
+  "version": 7,
+  "version-name": "2.0.7",
+  "url": "https://github.com/lyra-os-linux/lyraos-desktop-sheliak",
+  "lyra-suite-api": 1
+}
