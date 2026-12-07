@@ -1,5 +1,5 @@
 Name:           sheliak
-Version:        2.0.7
+Version:        2.0.8
 Release:        0
 Summary:        Lyra GNOME desktop extension suite
 License:        GPL-3.0-only AND GPL-3.0-or-later
@@ -35,7 +35,7 @@ on Desktop Icons NG, with upstream licenses and credits retained.
 
 %build
 # Bundles and catalogs are generated before upload; OBS does not need npm/network.
-python3 -c 'import json,pathlib; m=json.load(open("suite.json")); assert len(m["extensions"]) == 6; [json.load(open(pathlib.Path("dist/extensions")/u/"metadata.json")) for u in m["extensions"]]'
+python3 -c 'import json,pathlib; m=json.load(open("suite.json")); assert len(m["extensions"]) == 8; [json.load(open(pathlib.Path("dist/extensions")/u/"metadata.json")) for u in m["extensions"]]'
 
 %install
 install -d %{buildroot}%{_datadir}/gnome-shell/extensions
@@ -64,6 +64,7 @@ done
 %{_datadir}/gnome-shell/extensions/animations@lyraos.com.br
 %{_datadir}/gnome-shell/extensions/desktop-icons@lyraos.com.br
 %{_datadir}/gnome-shell/extensions/clipboard@lyraos.com.br
+%{_datadir}/gnome-shell/extensions/shortcuts@lyraos.com.br
 %dir %{_libexecdir}/lyra
 %{_libexecdir}/lyra/shell-suite
 %config(noreplace) %{_sysconfdir}/xdg/autostart/lyra-shell-suite.desktop

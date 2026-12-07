@@ -11,6 +11,7 @@ Sheliak 2.0 entrega sete extensões no mesmo RPM:
 | Lyra Animações | `animations@lyraos.com.br` |
 | Lyra Desktop Icons | `desktop-icons@lyraos.com.br` |
 | Lyra Área de Transferência | `clipboard@lyraos.com.br` |
+| Lyra Atalhos | `shortcuts@lyraos.com.br` |
 
 O Vega GTK 5.1.35 configura os componentes e os perfis Lyra, GNOME Vanilla,
 Ubuntu, Lyra Clássico, Lyra Central e Lyra Flutuante. O Welcome 0.4.1 usa o
@@ -38,6 +39,26 @@ que os gerenciadores de senha marcam com `x-kde-passwordManagerHint`.
 Precisa ser uma extensão porque, no Wayland, só o Shell consegue observar a
 área de transferência. Ela não faz parte dos perfis de layout. O atalho fica
 na chave `clipboard-history-shortcut`.
+
+## Lyra Atalhos
+
+Super+F1 mostra os atalhos de teclado que valem agora, agrupados em Sistema,
+Janelas, Áreas de trabalho, Capturas de tela, Lyra e Personalizados, com
+busca. Super+F1 de novo ou Esc fecha a janela.
+
+Os valores são lidos do gsettings sempre que a janela abre: um atalho que o
+usuário mudou em Configurações > Teclado aparece com o valor novo, e uma ação
+sem atalho não aparece. Os atalhos personalizados entram com o nome que o
+usuário deu. Os atalhos Lyra só aparecem quando o componente correspondente
+está ligado. A janela não grava nenhuma configuração.
+
+Super+Home minimiza as outras janelas da área de trabalho atual, como no
+Windows; um novo Super+Home restaura as que ainda estiverem minimizadas. Na
+imagem Lyra, o Super+Home sai do GNOME (área de trabalho 1) para este uso.
+
+O catálogo de ações fica em `src/shortcuts/catalog.ts`. O componente não faz
+parte dos perfis de layout. Os atalhos ficam nas chaves
+`shortcuts-overlay-shortcut` e `minimize-other-windows-shortcut`.
 
 ## Compatibilidade e distribuição
 

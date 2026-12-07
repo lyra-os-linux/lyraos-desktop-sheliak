@@ -1,6 +1,20 @@
 -------------------------------------------------------------------
 Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
 
+- Update to 2.0.8: new component Lyra Atalhos (shortcuts@lyraos.com.br).
+  Super+F1 (shortcuts-overlay-shortcut, ['<Super>F1']) shows the keyboard
+  shortcuts in effect, grouped by category, with search. Values are read
+  from gsettings when the window opens, so user changes and custom
+  shortcuts appear and actions without a shortcut are hidden. Read only.
+- Super+Home (minimize-other-windows-shortcut, ['<Super>Home']) minimizes
+  the other windows of the workspace, as in Windows; pressing it again
+  restores the ones still minimized.
+- The component is independent of the desktop profiles, like the clipboard.
+- Fix the %build check of the spec, which still expected 6 extensions.
+
+-------------------------------------------------------------------
+Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
+
 - Update to 2.0.7: new component Lyra Área de Transferência
   (clipboard@lyraos.com.br), the Windows Win+V clipboard history. It keeps
   the last 25 text copies (pinned entries don't count) in gnome-shell memory
