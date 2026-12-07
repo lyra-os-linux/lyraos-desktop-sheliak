@@ -46,5 +46,7 @@
     <key name="show-place-bookmarks" type="b"><default>true</default><summary>Show file manager bookmarks in the places menu</summary></key>
     <key name="show-place-volumes" type="b"><default>true</default><summary>Show mounted volumes in the places menu</summary></key>
     <key name="clipboard-history-shortcut" type="as"><default>['&lt;Super&gt;v']</default><summary>Shortcut that opens the Lyra clipboard history</summary></key>
+    <key name="shortcuts-overlay-shortcut" type="as"><default>['&lt;Super&gt;F1']</default><summary>Shortcut that shows the active keyboard shortcuts</summary></key>
+    <key name="minimize-other-windows-shortcut" type="as"><default>['&lt;Super&gt;Home']</default><summary>Shortcut that minimizes the other windows of the workspace and restores them</summary></key>
   </schema>
 </schemalist>

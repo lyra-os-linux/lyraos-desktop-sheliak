@@ -6,8 +6,8 @@
     "48"
   ],
   "gettext-domain": "sheliak",
-  "version": 7,
-  "version-name": "2.0.7",
+  "version": 8,
+  "version-name": "2.0.8",
   "url": "https://github.com/lyra-os-linux/lyraos-desktop-sheliak",
   "lyra-suite-api": 1
 }

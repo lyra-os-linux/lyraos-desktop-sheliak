@@ -375,6 +375,22 @@
       "owner": "clipboard",
       "additional_consumers": [],
       "migration": "new_key"
+    },
+    {
+      "key": "shortcuts-overlay-shortcut",
+      "type": "as",
+      "default": "['<Super>F1']",
+      "owner": "shortcuts",
+      "additional_consumers": [],
+      "migration": "new_key"
+    },
+    {
+      "key": "minimize-other-windows-shortcut",
+      "type": "as",
+      "default": "['<Super>Home']",
+      "owner": "shortcuts",
+      "additional_consumers": [],
+      "migration": "new_key"
     }
   ],
   "external_settings": [

@@ -1,0 +1,13 @@
+{
+  "uuid": "shortcuts@lyraos.com.br",
+  "name": "Lyra Atalhos",
+  "description": "Lyra Atalhos — Lyra OS GNOME desktop component",
+  "shell-version": [
+    "48"
+  ],
+  "gettext-domain": "sheliak",
+  "version": 8,
+  "version-name": "2.0.8",
+  "url": "https://github.com/lyra-os-linux/lyraos-desktop-sheliak",
+  "lyra-suite-api": 1
+}
