@@ -391,6 +391,14 @@
       "owner": "shortcuts",
       "additional_consumers": [],
       "migration": "new_key"
+    },
+    {
+      "key": "text-extractor-shortcut",
+      "type": "as",
+      "default": "['<Shift><Super>t']",
+      "owner": "shortcuts",
+      "additional_consumers": [],
+      "migration": "new_key"
     }
   ],
   "external_settings": [

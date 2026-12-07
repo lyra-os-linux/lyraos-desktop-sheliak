@@ -1,5 +1,5 @@
 Name:           sheliak
-Version:        2.0.8
+Version:        2.0.9
 Release:        0
 Summary:        Lyra GNOME desktop extension suite
 License:        GPL-3.0-only AND GPL-3.0-or-later
@@ -20,6 +20,8 @@ Requires:       typelib(GnomeDesktop) = 3.0
 Requires:       typelib(GnomeAutoar)
 Requires:       typelib(GLibUnix) = 2.0
 Requires:       typelib(Gtk) = 3.0
+# Super+Shift+T reads the screen text with tesseract; without it, only a notification.
+Recommends:     tesseract-ocr
 Provides:       gnome-shell-extension-desktop-icons = 49.0.5
 Obsoletes:      gnome-shell-extension-desktop-icons < 50
 Conflicts:      gnome-shell-extension-desktop-icons >= 50

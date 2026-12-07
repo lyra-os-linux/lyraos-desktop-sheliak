@@ -19,6 +19,8 @@ export interface CatalogEntry {
     readonly key: string;
     /** Lyra component that must be enabled for the shortcut to work. */
     readonly extension?: string;
+    /** A numbered series: the keys are `key-1` to `key-<count>`, as switch-to-application-N. */
+    readonly count?: number;
 }
 
 export interface CatalogGroup {
@@ -39,10 +41,29 @@ export interface ShortcutGroup {
 export interface CustomShortcut {
     readonly name: string;
     readonly binding: string;
+    /** Last part of the dconf path, as `lyra-terminal`. */
+    readonly id?: string;
 }
 
 const entry = (label: string, schema: string, key: string, extension?: string): CatalogEntry =>
     ({label, schema, key, extension});
+const series = (label: string, schema: string, key: string, count: number): CatalogEntry =>
+    ({label, schema, key, count});
+
+/**
+ * Custom shortcuts the Lyra image creates (lyraos-desktop, dconf `local`),
+ * by id: the name the image gives them and the translated label shown in
+ * System. Renamed by the user, they stay under Custom with the user's name.
+ */
+function lyraCustom(_: Translate): Record<string, {name: string; label: string}> {
+    return {
+        'lyra-task-manager': {name: 'Vega Monitor', label: _('Open the task manager')},
+        'lyra-terminal': {name: 'Terminal', label: _('Open the terminal')},
+        'lyra-emoji': {name: 'Emoji', label: _('Pick an emoji')},
+        'lyra-about': {name: 'About this computer', label: _('About this computer')},
+        'lyra-accessibility': {name: 'Accessibility', label: _('Open the accessibility settings')},
+    };
+}
 
 /** The groups and actions, translated with `_`. */
 export function catalog(_: Translate): CatalogGroup[] {
@@ -57,6 +78,7 @@ export function catalog(_: Translate): CatalogGroup[] {
             entry(_('Open Settings'), MEDIA, 'control-center'),
             entry(_('Open the web browser'), MEDIA, 'www'),
             entry(_('Open the calculator'), MEDIA, 'calculator'),
+            series(_('Open the pinned app by its position'), SHELL, 'switch-to-application', 9),
             entry(_('Mute the microphone'), MEDIA, 'mic-mute'),
             entry(_('Switch keyboard layout'), WM, 'switch-input-source'),
             entry(_('Lock screen'), MEDIA, 'screensaver'),
@@ -75,6 +97,7 @@ export function catalog(_: Translate): CatalogGroup[] {
             entry(_('Snap window to the right'), MUTTER, 'toggle-tiled-right'),
             entry(_('Move window to the left monitor'), WM, 'move-to-monitor-left'),
             entry(_('Move window to the right monitor'), WM, 'move-to-monitor-right'),
+            entry(_('Switch the display mode'), MUTTER, 'switch-monitor'),
             entry(_('Show the desktop'), WM, 'show-desktop'),
             entry(_('Minimize the other windows'), SHELIAK_SCHEMA, 'minimize-other-windows-shortcut',
                 'shortcuts@lyraos.com.br'),
@@ -104,6 +127,8 @@ export function catalog(_: Translate): CatalogGroup[] {
                 'clipboard@lyraos.com.br'),
             entry(_('Keyboard shortcuts'), SHELIAK_SCHEMA, 'shortcuts-overlay-shortcut',
                 'shortcuts@lyraos.com.br'),
+            entry(_('Copy text from the screen'), SHELIAK_SCHEMA, 'text-extractor-shortcut',
+                'shortcuts@lyraos.com.br'),
         ]},
     ];
 }
@@ -123,6 +148,7 @@ const KEYS: Record<string, string> = {
     Super_L: 'Super', Super_R: 'Super', Alt_L: 'Alt', Alt_R: 'Alt',
     Control_L: 'Ctrl', Control_R: 'Ctrl', Shift_L: 'Shift', Shift_R: 'Shift',
     BackSpace: 'Backspace', Home: 'Home', End: 'End', Insert: 'Insert',
+    period: '.', comma: ',', semicolon: ';',
 };
 
 /**
@@ -157,21 +183,46 @@ export function formatAccelerator(accelerator: string, _: Translate): string | n
  */
 export function collect(groups: readonly CatalogGroup[], read: (entry: CatalogEntry) => readonly string[] | null,
     custom: readonly CustomShortcut[], _: Translate): ShortcutGroup[] {
-    const shortcut = (label: string, values: readonly string[]): Shortcut | null => {
-        const accelerators = [...new Set(values.map(value => formatAccelerator(value, _))
-            .filter((value): value is string => value !== null))];
+    const readable = (values: readonly string[]): (string | null)[] =>
+        values.map(value => formatAccelerator(value, _));
+    const shortcut = (label: string, values: readonly (string | null)[]): Shortcut | null => {
+        const accelerators = [...new Set(values.filter((value): value is string => value !== null))];
         return accelerators.length ? {label, accelerators} : null;
     };
+    const values = (item: CatalogEntry): (string | null)[] => {
+        if (!item.count) return readable(read(item) ?? []);
+        const keys = Array.from({length: item.count}, (_unused, index) => `${item.key}-${index + 1}`);
+        return seriesText(keys.map(key => readable(read({...item, key}) ?? [])
+            .find(value => value !== null) ?? null));
+    };
+    const known = lyraCustom(_);
+    const lyra = custom.filter(item => item.id && known[item.id]?.name === item.name.trim());
     const result: ShortcutGroup[] = [];
     for (const group of groups) {
-        const shortcuts = group.entries.map(item => shortcut(item.label, read(item) ?? []))
+        const shortcuts = group.entries.map(item => shortcut(item.label, values(item)))
             .filter((item): item is Shortcut => item !== null);
+        // The Lyra custom shortcuts are system actions, shown with a translated label.
+        if (group === groups[0])
+            shortcuts.push(...lyra.map(item => shortcut(known[item.id!].label, readable([item.binding])))
+                .filter((item): item is Shortcut => item !== null));
         if (shortcuts.length) result.push({title: group.title, shortcuts});
     }
-    const customShortcuts = custom.map(item => shortcut(item.name.trim() || _('Unnamed shortcut'), [item.binding]))
+    const customShortcuts = custom.filter(item => !lyra.includes(item))
+        .map(item => shortcut(item.name.trim() || _('Unnamed shortcut'), readable([item.binding])))
         .filter((item): item is Shortcut => item !== null);
     if (customShortcuts.length) result.push({title: _('Custom'), shortcuts: customShortcuts});
     return result;
+}
+
+/**
+ * A numbered series as one line, `Super + 1…9`, when every key follows the
+ * same pattern; otherwise each value.
+ */
+function seriesText(values: readonly (string | null)[]): (string | null)[] {
+    const prefix = values[0]?.endsWith('1') ? values[0].slice(0, -1) : null;
+    if (prefix !== null && values.every((value, index) => value === `${prefix}${index + 1}`))
+        return [`${prefix}1…${values.length}`];
+    return [...values];
 }
 
 const normalize = (text: string): string =>

@@ -86,5 +86,42 @@ test('every catalog entry points to a schema key and the Lyra ones to their comp
         ['minimize-other-windows-shortcut', 'shortcuts@lyraos.com.br'],
         ['clipboard-history-shortcut', 'clipboard@lyraos.com.br'],
         ['shortcuts-overlay-shortcut', 'shortcuts@lyraos.com.br'],
+        ['text-extractor-shortcut', 'shortcuts@lyraos.com.br'],
+    ]);
+});
+
+test('a numbered series becomes one line when it follows the pattern', () => {
+    const pinned = Object.fromEntries(Array.from({length: 9}, (_unused, index) =>
+        [`switch-to-application-${index + 1}`, [`<Super>${index + 1}`]]));
+    const find = (values) => plain(collect(catalog(_), entry => values[entry.key] ?? null, [], _))
+        .flatMap(group => group.shortcuts).find(item => item.label === 'Open the pinned app by its position');
+    assert.deepEqual(find(pinned).accelerators, ['Super + 1…9']);
+    assert.deepEqual(find({...pinned, 'switch-to-application-3': ['<Control>3']}).accelerators,
+        ['Super + 1', 'Super + 2', 'Ctrl + 3', 'Super + 4', 'Super + 5', 'Super + 6', 'Super + 7', 'Super + 8',
+            'Super + 9'], 'a changed key shows every value');
+    assert.deepEqual(find({'switch-to-application-2': ['<Super>2']}).accelerators, ['Super + 2']);
+    assert.equal(find({}), undefined, 'no key set, no line');
+});
+
+test('Lyra custom shortcuts are system actions while they keep the image name', () => {
+    const groups = plain(collect(catalog(_), () => null, [
+        {id: 'lyra-task-manager', name: 'Vega Monitor', binding: '<Control><Shift>Escape'},
+        {id: 'lyra-emoji', name: 'Emoji', binding: '<Super>period'},
+        {id: 'lyra-about', name: 'About this computer', binding: '<Super>Pause'},
+        {id: 'lyra-accessibility', name: 'Accessibility', binding: '<Super>u'},
+        {id: 'lyra-terminal', name: 'My shell', binding: '<Control><Alt>t'},
+        {id: 'custom0', name: 'Notes', binding: '<Super>n'},
+    ], _));
+    assert.deepEqual(groups, [
+        {title: 'System', shortcuts: [
+            {label: 'Open the task manager', accelerators: ['Ctrl + Shift + Esc']},
+            {label: 'Pick an emoji', accelerators: ['Super + .']},
+            {label: 'About this computer', accelerators: ['Super + Pause']},
+            {label: 'Open the accessibility settings', accelerators: ['Super + U']},
+        ]},
+        {title: 'Custom', shortcuts: [
+            {label: 'My shell', accelerators: ['Ctrl + Alt + T']},
+            {label: 'Notes', accelerators: ['Super + N']},
+        ]},
     ]);
 });

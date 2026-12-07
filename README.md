@@ -56,9 +56,16 @@ Super+Home minimiza as outras janelas da área de trabalho atual, como no
 Windows; um novo Super+Home restaura as que ainda estiverem minimizadas. Na
 imagem Lyra, o Super+Home sai do GNOME (área de trabalho 1) para este uso.
 
+Super+Shift+T copia o texto de uma área da tela, como o Extrator de Texto do
+PowerToys: o usuário arrasta um retângulo, o tesseract lê o texto no idioma do
+sistema e em inglês, e o resultado vai para a área de transferência. Esc ou
+o botão direito cancelam. A captura é apagada logo depois da leitura. Sem o
+pacote `tesseract-ocr`, o atalho só avisa que falta o reconhecimento de texto.
+
 O catálogo de ações fica em `src/shortcuts/catalog.ts`. O componente não faz
 parte dos perfis de layout. Os atalhos ficam nas chaves
-`shortcuts-overlay-shortcut` e `minimize-other-windows-shortcut`.
+`shortcuts-overlay-shortcut`, `minimize-other-windows-shortcut` e
+`text-extractor-shortcut`.
 
 ## Compatibilidade e distribuição
 

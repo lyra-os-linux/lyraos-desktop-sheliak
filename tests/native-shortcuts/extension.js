@@ -1,6 +1,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
+import St from 'gi://St';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -62,12 +63,42 @@ export default class ShortcutsProbe extends Extension {
         this.check('lists Win+Home', JSON.stringify(find('Minimize the other windows')) === '["Super + Home"]');
         await this.minimizeOthers(extension);
 
+        this.check('lists the pinned apps as one line', JSON.stringify(find('Open the pinned app by its position')) === '["Super + 1…9"]');
+        this.check('lists the display mode', JSON.stringify(find('Switch the display mode')) === '["Super + P"]');
+        this.check('Win+Shift+T keybinding registered', Main.wm._allowedKeybindings?.['text-extractor-shortcut']);
+        this.check('lists Win+Shift+T', JSON.stringify(find('Copy text from the screen')) === '["Shift + Super + T"]');
+        await this.copyText(extension);
+
         extension.disable();
         this.check('disabled: keybindings removed', !Main.wm._allowedKeybindings?.['shortcuts-overlay-shortcut'] &&
-            !Main.wm._allowedKeybindings?.['minimize-other-windows-shortcut']);
+            !Main.wm._allowedKeybindings?.['minimize-other-windows-shortcut'] &&
+            !Main.wm._allowedKeybindings?.['text-extractor-shortcut']);
         extension.enable();
         this.check('re-enabled: keybindings back', Main.wm._allowedKeybindings?.['shortcuts-overlay-shortcut'] &&
             Main.wm._allowedKeybindings?.['minimize-other-windows-shortcut']);
+    }
+    /** Win+Shift+T on a known label: tesseract reads it and the text reaches the clipboard. */
+    async copyText(extension) {
+        if (!GLib.find_program_in_path('tesseract')) {
+            this.check('without tesseract Win+Shift+T only warns', await extension.copyTextFromScreen(
+                {x: 0, y: 0, width: 100, height: 100}) === null);
+            return;
+        }
+        const label = new St.Label({text: 'Lyra OS 2026',
+            style: 'font-size: 48px; color: black; background-color: white; padding: 24px;'});
+        Main.uiGroup.add_child(label);
+        label.set_position(100, 200);
+        await wait(300);
+        const [width, height] = label.get_size();
+        try {
+            const text = await extension.copyTextFromScreen({x: 100, y: 200, width, height});
+            this.check(`Win+Shift+T reads the label (${JSON.stringify(text)})`, text?.includes('Lyra OS 2026'));
+            const clipboard = await new Promise(resolve => St.Clipboard.get_default().get_text(
+                St.ClipboardType.CLIPBOARD, (_clipboard, value) => resolve(value)));
+            this.check('Win+Shift+T copies to the clipboard', clipboard === text);
+        } finally {
+            label.destroy();
+        }
     }
     async until(predicate, message) {
         for (let i = 0; i < 80; i++) {
