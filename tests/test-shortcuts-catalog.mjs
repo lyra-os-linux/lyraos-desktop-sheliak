@@ -83,6 +83,11 @@ test('every catalog entry points to a schema key and the Lyra ones to their comp
     assert.equal(new Set(entries.map(entry => `${entry.schema} ${entry.key}`)).size, entries.length);
     const lyra = entries.filter(entry => entry.schema === 'org.gnome.shell.extensions.sheliak');
     assert.deepEqual(plain(lyra.map(entry => [entry.key, entry.extension])), [
+        ['snap-left-shortcut', 'snap@lyraos.com.br'],
+        ['snap-right-shortcut', 'snap@lyraos.com.br'],
+        ['snap-up-shortcut', 'snap@lyraos.com.br'],
+        ['snap-down-shortcut', 'snap@lyraos.com.br'],
+        ['snap-layouts-shortcut', 'snap@lyraos.com.br'],
         ['minimize-other-windows-shortcut', 'shortcuts@lyraos.com.br'],
         ['clipboard-history-shortcut', 'clipboard@lyraos.com.br'],
         ['shortcuts-overlay-shortcut', 'shortcuts@lyraos.com.br'],

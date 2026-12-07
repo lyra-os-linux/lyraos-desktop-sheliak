@@ -1,0 +1,13 @@
+{
+  "uuid": "snap@lyraos.com.br",
+  "name": "Lyra Encaixe",
+  "description": "Lyra Encaixe — Lyra OS GNOME desktop component",
+  "shell-version": [
+    "48"
+  ],
+  "gettext-domain": "sheliak",
+  "version": 10,
+  "version-name": "2.1.0",
+  "url": "https://github.com/lyra-os-linux/lyraos-desktop-sheliak",
+  "lyra-suite-api": 1
+}

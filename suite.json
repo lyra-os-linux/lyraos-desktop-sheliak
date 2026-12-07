@@ -1,6 +1,6 @@
 {
   "name": "Sheliak",
-  "version": "2.0.9",
+  "version": "2.1.0",
   "api": 1,
   "extensions": [
     "dock@lyraos.com.br",
@@ -10,6 +10,7 @@
     "animations@lyraos.com.br",
     "desktop-icons@lyraos.com.br",
     "clipboard@lyraos.com.br",
-    "shortcuts@lyraos.com.br"
+    "shortcuts@lyraos.com.br",
+    "snap@lyraos.com.br"
   ]
 }

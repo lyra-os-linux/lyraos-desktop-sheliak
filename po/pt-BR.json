@@ -222,5 +222,12 @@
   "No text recognition language is installed.": "Nenhum idioma de reconhecimento de texto está instalado.",
   "No text found": "Nenhum texto encontrado",
   "Select an area with text and try again.": "Selecione uma área com texto e tente de novo.",
-  "Text copied": "Texto copiado"
+  "Text copied": "Texto copiado",
+  "Snap layouts": "Layouts de encaixe",
+  "Layout": "Layout",
+  "zone": "área",
+  "Choose a window for this space": "Escolha uma janela para este espaço",
+  "Maximize or snap to a top quarter": "Maximizar ou encaixar num quarto de cima",
+  "Restore, minimize or snap to a bottom quarter": "Restaurar, minimizar ou encaixar num quarto de baixo",
+  "Show the snap layouts": "Mostrar os layouts de encaixe"
 }

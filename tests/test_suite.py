@@ -151,11 +151,11 @@ class SuiteMigrationTests(unittest.TestCase):
 
 
 class SuitePayloadTests(unittest.TestCase):
-    def test_exact_eight_extension_payload_and_no_legacy_uuid(self):
+    def test_exact_nine_extension_payload_and_no_legacy_uuid(self):
         manifest = json.loads((ROOT / 'suite.json').read_text())
         payload = ROOT / 'dist/extensions'
         self.assertEqual(set(p.name for p in payload.iterdir()), set(manifest['extensions']))
-        self.assertEqual(len(manifest['extensions']), 8)
+        self.assertEqual(len(manifest['extensions']), 9)
         self.assertNotIn(suite.OLD_SHELL, manifest['extensions'])
         self.assertNotIn(suite.OLD_DESKTOP, manifest['extensions'])
         for uuid in manifest['extensions']:

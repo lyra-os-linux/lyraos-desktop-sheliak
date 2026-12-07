@@ -8,6 +8,7 @@ export const UUIDS = {
     menus: 'menus@lyraos.com.br', search: 'search@lyraos.com.br',
     animations: 'animations@lyraos.com.br', desktop: 'desktop-icons@lyraos.com.br',
     clipboard: 'clipboard@lyraos.com.br', shortcuts: 'shortcuts@lyraos.com.br',
+    snap: 'snap@lyraos.com.br',
 } as const;
 
 type Endpoint<T> = Pick<Provider<T>, 'version' | 'current' | 'subscribe'>;
