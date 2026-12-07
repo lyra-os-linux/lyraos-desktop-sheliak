@@ -12,6 +12,7 @@ Sheliak 2.0 entrega sete extensões no mesmo RPM:
 | Lyra Desktop Icons | `desktop-icons@lyraos.com.br` |
 | Lyra Área de Transferência | `clipboard@lyraos.com.br` |
 | Lyra Atalhos | `shortcuts@lyraos.com.br` |
+| Lyra Encaixe | `snap@lyraos.com.br` |
 
 O Vega GTK 5.1.35 configura os componentes e os perfis Lyra, GNOME Vanilla,
 Ubuntu, Lyra Clássico, Lyra Central e Lyra Flutuante. O Welcome 0.4.1 usa o
@@ -66,6 +67,28 @@ O catálogo de ações fica em `src/shortcuts/catalog.ts`. O componente não faz
 parte dos perfis de layout. Os atalhos ficam nas chaves
 `shortcuts-overlay-shortcut`, `minimize-other-windows-shortcut` e
 `text-extractor-shortcut`.
+
+## Lyra Encaixe
+
+Win+setas encaixam a janela em foco como no Windows 11: Win+← / Win+→ levam
+à metade, Win+↑ / Win+↓ a partir da metade levam aos quartos, e a seta para
+o centro devolve a janela ao tamanho de antes. Na metade da borda, a seta
+para fora passa ao monitor vizinho. Uma janela arrastada ou redimensionada
+pelo usuário volta a contar como normal. As regras ficam em
+`src/snap/layout.ts`; as chaves são `snap-left-shortcut`,
+`snap-right-shortcut`, `snap-up-shortcut` e `snap-down-shortcut`. O Mutter
+também usa Super+setas: a imagem Lyra libera essas combinações para o
+componente. Arrastar a janela até um canto da tela mostra a prévia do quarto, e
+soltar ali encaixa a janela nele; as bordas continuam com as metades e o
+maximizar do GNOME, e uma metade do GNOME aceita Win+↑/↓ para os quartos.
+Win+Z mostra os Snap Layouts no topo da janela: metades, 2/3 + 1/3,
+terços, principal + duas e quartos. Um clique na área, ou o número do
+layout e o da área (como no Windows 11), põe a janela ali; Esc fecha. A
+chave é `snap-layouts-shortcut`. Depois de um encaixe (Win+←/→, soltar num
+canto ou na borda, ou Win+Z), o Snap Assist mostra as outras janelas em
+miniatura em cada área livre do layout, uma por vez; a escolhida ocupa a
+área. Esc ou um clique fora param. A opção `snap-assist` desliga o
+assistente (`openspec/changes/add-snap-layouts`).
 
 ## Compatibilidade e distribuição
 

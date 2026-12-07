@@ -1,6 +1,21 @@
 -------------------------------------------------------------------
 Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
 
+- Update to 2.1.0: new component Lyra Encaixe (snap@lyraos.com.br),
+  window snapping as in Windows 11, without automatic tiling.
+  * Super+arrows (snap-left/right/up/down-shortcut) snap the focused
+    window to halves and quarters and restore it; the image frees these
+    keys from Mutter.
+  * Dragging a window to a screen corner snaps it to that quarter, with
+    a preview; the edges keep the GNOME halves and maximize.
+  * Super+Z (snap-layouts-shortcut) shows the snap layouts on top of the
+    window: a click or the layout and zone numbers place it.
+  * Snap Assist offers the other windows for the free zones after a
+    snap; snap-assist turns it off.
+- Super+F1 lists the Lyra Encaixe shortcuts.
+-------------------------------------------------------------------
+Mon Dec 07 2026 - Rodrigo Brito <183213+britors@users.noreply.github.com>
+
 - Update to 2.0.9: Super+Shift+T (text-extractor-shortcut,
   ['<Shift><Super>t']) copies the text of a screen area to the clipboard,
   like the PowerToys Text Extractor. The area is read with tesseract in the

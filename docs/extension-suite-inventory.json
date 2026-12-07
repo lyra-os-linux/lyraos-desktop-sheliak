@@ -399,6 +399,54 @@
       "owner": "shortcuts",
       "additional_consumers": [],
       "migration": "new_key"
+    },
+    {
+      "key": "snap-left-shortcut",
+      "type": "as",
+      "default": "['<Super>Left']",
+      "owner": "snap",
+      "additional_consumers": [],
+      "migration": "new_key"
+    },
+    {
+      "key": "snap-right-shortcut",
+      "type": "as",
+      "default": "['<Super>Right']",
+      "owner": "snap",
+      "additional_consumers": [],
+      "migration": "new_key"
+    },
+    {
+      "key": "snap-up-shortcut",
+      "type": "as",
+      "default": "['<Super>Up']",
+      "owner": "snap",
+      "additional_consumers": [],
+      "migration": "new_key"
+    },
+    {
+      "key": "snap-down-shortcut",
+      "type": "as",
+      "default": "['<Super>Down']",
+      "owner": "snap",
+      "additional_consumers": [],
+      "migration": "new_key"
+    },
+    {
+      "key": "snap-layouts-shortcut",
+      "type": "as",
+      "default": "['<Super>z']",
+      "owner": "snap",
+      "additional_consumers": [],
+      "migration": "new_key"
+    },
+    {
+      "key": "snap-assist",
+      "type": "b",
+      "default": "true",
+      "owner": "snap",
+      "additional_consumers": [],
+      "migration": "new_key"
     }
   ],
   "external_settings": [

@@ -49,5 +49,11 @@
     <key name="shortcuts-overlay-shortcut" type="as"><default>['&lt;Super&gt;F1']</default><summary>Shortcut that shows the active keyboard shortcuts</summary></key>
     <key name="minimize-other-windows-shortcut" type="as"><default>['&lt;Super&gt;Home']</default><summary>Shortcut that minimizes the other windows of the workspace and restores them</summary></key>
     <key name="text-extractor-shortcut" type="as"><default>['&lt;Shift&gt;&lt;Super&gt;t']</default><summary>Shortcut that copies the text of a screen area to the clipboard</summary></key>
+    <key name="snap-left-shortcut" type="as"><default>['&lt;Super&gt;Left']</default><summary>Shortcut that snaps the focused window to the left, as in Windows 11</summary></key>
+    <key name="snap-right-shortcut" type="as"><default>['&lt;Super&gt;Right']</default><summary>Shortcut that snaps the focused window to the right, as in Windows 11</summary></key>
+    <key name="snap-up-shortcut" type="as"><default>['&lt;Super&gt;Up']</default><summary>Shortcut that maximizes the focused window or snaps it to a top quarter, as in Windows 11</summary></key>
+    <key name="snap-assist" type="b"><default>true</default><summary>After a window is snapped, offer the other windows for the free zones (Snap Assist)</summary></key>
+    <key name="snap-layouts-shortcut" type="as"><default>['&lt;Super&gt;z']</default><summary>Shortcut that shows the snap layouts for the focused window, as in Windows 11</summary></key>
+    <key name="snap-down-shortcut" type="as"><default>['&lt;Super&gt;Down']</default><summary>Shortcut that restores or minimizes the focused window or snaps it to a bottom quarter, as in Windows 11</summary></key>
   </schema>
 </schemalist>

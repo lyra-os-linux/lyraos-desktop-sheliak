@@ -44,7 +44,7 @@ for (const catalogFile of await readdir(new URL('../po/', import.meta.url))) {
         .map(([msgid, msgstr]) => `msgid "${escapePo(msgid)}"\nmsgstr "${escapePo(msgstr)}"\n`)
         .join('\n');
     const po = `msgid ""\nmsgstr ""\n` +
-        `"Project-Id-Version: Sheliak 2.0.9\\n"\n` +
+        `"Project-Id-Version: Sheliak 2.1.0\\n"\n` +
         `"Language: ${language}\\n"\n` +
         `"Content-Type: text/plain; charset=UTF-8\\n"\n` +
         `"Content-Transfer-Encoding: 8bit\\n"\n\n${entries}`;
@@ -61,7 +61,7 @@ for (const catalogFile of await readdir(new URL('../po/', import.meta.url))) {
 
 await execFileAsync('glib-compile-schemas', [new URL('schemas/', outdir).pathname]);
 
-for (const role of ['dock', 'panel', 'menus', 'search', 'animations', 'desktop-icons', 'clipboard', 'shortcuts']) {
+for (const role of ['dock', 'panel', 'menus', 'search', 'animations', 'desktop-icons', 'clipboard', 'shortcuts', 'snap']) {
     const source = new URL(`../extensions/${role}/`, import.meta.url);
     const metadata = JSON.parse(await readFile(new URL('metadata.json', source), 'utf8'));
     const target = new URL(`../dist/extensions/${metadata.uuid}/`, import.meta.url);
